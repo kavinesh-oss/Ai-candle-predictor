@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candle Stick Predictor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Password Screen -->
+    <div id="passwordScreen" class="password-screen">
+        <h2>Enter Password to Access</h2>
+        <input type="password" id="passwordInput" placeholder="Enter Password">
+        <button id="loginBtn">Login</button>
+        <p id="errorMsg" class="error-msg"></p>
+    </div>
+
+    <!-- Terms & Conditions Screen -->
+    <div id="termsScreen" class="terms-screen" style="display:none;">
+        <h2>Terms & Conditions</h2>
+        <p>
+            ⚠ Don't fully depend on this AI and website! Use your own knowledge too.<br>
+            1. Predictions are not guaranteed to be accurate.<br>
+            2. Always verify before making any trading decision.<br>
+            3. This AI provides 50% accurate predictions as guidance.<br>
+            4. The developer is not responsible for financial losses.<br>
+            5. Use this tool responsibly and combine with your expertise.<br>
+            6. Confidence levels are indicative, not absolute.<br>
+            7. AI predictions may fail in volatile markets.<br>
+            8. Historical data does not ensure future outcomes.<br>
+            9. Do not share sensitive credentials with this site.<br>
+            10. By clicking "Yes", you agree to use at your own risk.
+        </p>
+        <button id="agreeBtn">Yes, I Agree</button>
+    </div>
+
+    <!-- Main App -->
+    <div class="container" id="mainApp" style="display: none;">
+        <h1>Candle Stick Predictor</h1>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="home">Home</button>
+            <button class="tab-btn" data-tab="history">History</button>
+        </div>
+
+        <!-- Home Tab -->
+        <div id="home" class="tab-content active">
+
+            <!-- Upload Section -->
+            <div id="uploadSection">
+                <input type="file" id="imageUpload" accept="image/*">
+                <div id="previewContainer">
+                    <img id="preview" src="" alt="Uploaded Candlestick">
+                </div>
+                <button id="predictBtn">Predict Next Candle</button>
+            </div>
+
+            <!-- Prediction Section -->
+            <div id="predictionSection" style="display: none;">
+                <h2>Prediction Result</h2>
+                <div class="prediction-box">
+                    <div class="slot">
+                        <h3>Next Candle</h3>
+                        <p id="nextCandle">-</p>
+                    </div>
+                    <div class="slot">
+                        <h3>Confidence Level</h3>
+                        <p id="confidence">-</p>
+                    </div>
+                </div>
+                <button id="backBtn">← Back to Upload</button>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="history" class="tab-content">
+            <ul id="historyList"></ul>
+        </div>
+    </div>
+
+    <!-- Warning Modal -->
+    <div id="warningModal" class="modal">
+        <div class="modal-content">
+            <span id="closeModal">&times;</span>
+            <h2>⚠ Caution: Low Confidence Prediction</h2>
+            <p>The system’s confidence in this next candlestick prediction is below 85%. Exercise caution and verify before making trading decisions.</p>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
